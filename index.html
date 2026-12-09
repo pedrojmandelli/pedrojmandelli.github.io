@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedro Mandelli | Game Design Portfolio</title>
+<style>
+:root{--bg:#203b2c;--paper:#294b36;--ink:#f7f4e9;--muted:#d3ded0;--accent:#c3e39b;--line:#52715a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}button{font:inherit}.wrap{max-width:1060px;margin:auto;padding:0 44px}header{border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;min-height:77px;gap:22px}.brand{font-size:19px;font-weight:700;letter-spacing:-.5px}.navlinks{display:flex;gap:26px;align-items:center;font-size:14px;color:var(--muted)}.navlinks a:hover,.accent{color:var(--accent)}.preview{font-size:12px;color:var(--muted);text-align:center;background:#152c20;padding:7px 15px;border-bottom:1px solid #343630}.hero{padding:72px 0 58px;max-width:820px}.kicker{font-size:13px;color:var(--accent);letter-spacing:.04em;margin:0 0 9px}.hero h1{font-size:clamp(46px,7vw,75px);line-height:1.05;letter-spacing:-.055em;margin:0 0 13px;font-weight:700}.hero h2{font-size:clamp(20px,3vw,27px);font-weight:400;letter-spacing:-.02em;margin:0 0 22px;color:var(--accent)}.hero p{max-width:650px;font-size:18px;color:var(--muted);margin:0 0 21px}.inline-link{color:var(--accent);font-size:14px;font-weight:bold;text-decoration:underline;text-underline-offset:5px}.sectiontitle{display:flex;align-items:baseline;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:24px 0 21px}.sectiontitle h2{font-size:27px;letter-spacing:-.035em;margin:0}.sectiontitle span{font-size:13px;color:var(--muted)}.project{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:center;padding:0 0 33px;margin:0 0 32px;border-bottom:1px solid var(--line)}.project:last-child{margin-bottom:0}.project h3{font-size:29px;line-height:1.15;letter-spacing:-.04em;margin:7px 0 11px}.project p{margin:0 0 15px;color:var(--muted);font-size:15px}.project .type{font-size:12px;color:var(--accent);margin:0;letter-spacing:.02em}.project .role{font-size:13px;color:var(--ink);margin:0 0 18px}.media{aspect-ratio:16/9;background:#273128;position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid #4a5c4c;isolation:isolate}.media:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff0b;pointer-events:none}.media.farm{background:#243427}.media.hyper{background:#223129}.media.fluffy{background:#293126}.placeholder{text-align:center;max-width:85%;color:#c8d4c7;font-size:13px;line-height:1.4;padding:14px;z-index:1}.placeholder svg{display:block;margin:0 auto 13px;opacity:.7}.placeholder strong{display:block;font-size:15px;font-weight:400;color:var(--ink);margin-bottom:5px}.placeholder small{color:#a9b8a8;font-size:12px}.project a.media:hover{border-color:var(--accent)}
+.about{padding:50px 0 65px;display:grid;grid-template-columns:1fr 2fr;gap:35px}.about h2{font-size:28px;margin:0;letter-spacing:-.035em}.about p{margin:0 0 15px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:23px 0 36px;font-size:12px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.case{padding:35px 0 70px;display:none}.back{font-size:14px;color:var(--muted);display:inline-block;margin-bottom:35px}.case h1{font-size:clamp(42px,7vw,65px);line-height:1.08;letter-spacing:-.05em;margin:0 0 16px}.case .lede{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 25px}.facts{display:flex;gap:38px;flex-wrap:wrap;margin-bottom:30px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.facts span{display:block;color:var(--muted);font-size:12px}.facts strong{font-size:15px;font-weight:500}.case .wide{margin-bottom:9px;aspect-ratio:16/8}.caption{color:var(--muted);font-size:12px;margin:0 0 30px}.bodygrid{display:grid;grid-template-columns:230px 1fr;gap:54px;align-items:start;margin-top:38px}.side{position:sticky;top:22px;border-top:1px solid var(--line);padding-top:18px;font-size:14px}.side h3{font-size:14px;margin:0 0 12px}.side a{display:block;color:var(--muted);margin:7px 0}.side a:hover{color:var(--accent)}.main section{margin-bottom:40px;scroll-margin-top:22px}.main h2{font-size:26px;letter-spacing:-.035em;margin:0 0 13px}.main p,.main li{color:var(--muted);font-size:16px}.main p{margin:0 0 15px}.main ul{padding-left:20px}.main li{margin:5px 0}.main strong{color:var(--ink)}
+.arch-figure{margin:22px 0 10px;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));padding:16px}
+.arch-svg{display:block;width:100%;height:auto}
+.arch-box{fill:#171717;stroke:#f2a04b;stroke-width:2}
+.arch-soft{fill:#202020;stroke:#767676;stroke-width:1.5}
+.arch-pill{fill:#2a2a2a;stroke:#f2a04b;stroke-width:1.5}
+.arch-text{fill:#f5f3eb;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700}
+.arch-sub{fill:#d0cbc1;font-family:Arial,Helvetica,sans-serif;font-size:11px}
+.arch-small{fill:#f2a04b;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em}
+.arch-line{stroke:#f2a04b;stroke-width:2.2;fill:none;marker-end:url(#arch-arrow)}
+.arch-dash{stroke:#acacac;stroke-dasharray:6 6;stroke-width:1.8;fill:none;marker-end:url(#arch-arrow-soft)}
+@media (max-width:640px){.arch-figure{padding:12px;border-radius:16px}}
+
+.loop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-block:1px solid var(--line);padding:16px 0;margin:20px 0}.loop b{font-weight:500;color:var(--ink)}.loop span{color:var(--accent)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.pair h3{font-size:16px;margin:10px 0 5px}.pair p{font-size:13px}.pair .media{aspect-ratio:4/3}.note{border-left:2px solid var(--accent);padding:4px 0 4px 15px;color:var(--muted);font-size:14px;margin:18px 0}.main .note p{font-size:14px;margin:0}.endlinks{border-top:1px solid var(--line);padding-top:23px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.hidden{display:none!important}@media(max-width:700px){.wrap{padding:0 22px}nav{min-height:65px;flex-wrap:wrap;gap:5px;padding:14px 0}.navlinks{gap:16px;font-size:13px}.hero{padding:48px 0 39px}.hero p{font-size:16px}.project{grid-template-columns:1fr;gap:17px;padding-bottom:25px;margin-bottom:25px}.project h3{font-size:26px}.sectiontitle span{display:none}.about,.bodygrid{grid-template-columns:1fr;gap:15px}.side{position:static;display:none}.case{padding-top:25px}.facts{gap:18px 28px}.pair{grid-template-columns:1fr}.case .wide{aspect-ratio:16/9}.main h2{font-size:23px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Personal Wix-inspired direction: flat surfaces, generous imagery, natural greens. */
+body{font-family:Arial,Helvetica,sans-serif}header{background:#183223;border-bottom:1px solid #52715a}.brand{font-size:19px;line-height:1.15;letter-spacing:-.025em}.brand span{font-weight:400;color:var(--accent)}.navlinks{gap:22px;font-size:13px}.navlinks a{white-space:nowrap}.wrap{max-width:1120px}.preview{border-color:#52715a}.hero{max-width:none;display:grid;grid-template-columns: .86fr 1.14fr;gap:60px;align-items:center;padding:60px 0 62px}.hero-portrait{position:relative;aspect-ratio:1.02;background:#365742;overflow:hidden;border:1px solid #64806a}.hero-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-portrait img[hidden]{display:none}.portrait-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#c0d0bb;font-size:13px}.hero h1{font-size:clamp(39px,4.8vw,64px);line-height:1.06;letter-spacing:-.045em}.hero h2{color:var(--accent);font-size:23px;line-height:1.35;margin-top:17px}.hero p{font-size:16px;line-height:1.65}.hero .kicker{font-size:clamp(20px,2.3vw,29px);line-height:1.2;margin-bottom:16px;font-weight:700;color:var(--ink)}.about{border-top:1px solid var(--line);padding:32px 0 34px;grid-template-columns:1fr 2fr;gap:30px}.about p{font-size:16px}.sectiontitle{padding:26px 0 25px}.sectiontitle h2,.about h2,.contact h2{font-size:29px;letter-spacing:-.035em}.project{grid-template-columns:1.18fr 1fr;gap:32px;padding-bottom:29px;margin-bottom:29px}.project .media{border-color:#638069}.media.farm{background:#36543b}.media.hyper{background:#344c43}.media.fluffy{background:#4a593b}.placeholder{color:#d3ded0}.placeholder small{color:#c0d0bb}.contact{padding:24px 0 46px}.contact h2{margin-bottom:8px}.contact p{margin:5px 0}.case .facts,.main .loop{border-color:var(--line)}footer{background:#183223}.inline-link{color:var(--accent)}
+.sectiontitle{align-items:flex-end}.sectiontitle:has(span:empty) span{display:none}.contact strong{color:var(--ink);font-weight:600}.contact .inline-link{font-weight:600}.contact p{color:var(--muted)}
+@media(max-width:850px){.navlinks{gap:13px;flex-wrap:wrap}.hero{gap:30px}.hero h1{font-size:42px}}@media(max-width:700px){.hero{grid-template-columns:1fr;gap:22px;padding:30px 0 38px}.hero-portrait{max-width:350px;width:100%;aspect-ratio:1.15}.hero h1{font-size:42px}.hero h2{font-size:20px}.about,.project{grid-template-columns:1fr;gap:17px}.navlinks{font-size:12px;gap:12px}.sectiontitle h2,.about h2,.contact h2{font-size:26px}.project h3{font-size:25px}}
+.project-intro{max-width:760px;color:var(--muted);margin:0 0 28px}.hero-copy p{max-width:580px}.about>div{max-width:730px}.about p:last-child{margin-bottom:0}.main p{line-height:1.75}.project .description{line-height:1.65}.hero{gap:48px}.hero-portrait{align-self:center}@media(max-width:700px){.hero{gap:22px}}
+
+/* Black and warm orange palette. */
+:root{--bg:#171717;--paper:#242424;--ink:#f5f1eb;--muted:#c8c3bd;--accent:#f2a04b;--line:#42403e}
+header,footer{background:#101010;border-color:var(--line)}
+.preview{background:#0e0e0e;border-color:var(--line)}
+.hero-portrait{background:#242424;border-color:#514840}
+.portrait-placeholder{color:var(--muted)}
+.media,.media.farm,.media.hyper,.media.fluffy{background:#242424;border-color:#4c4945}
+.project .media{border-color:#4c4945}
+.placeholder{color:var(--muted)}.placeholder small{color:#aaa39c}
+.hero h2,.brand span,.kicker,.inline-link,.project .type{color:var(--accent)}
+.contact-icons{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:22px}
+.contact-icons a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:6px;color:var(--accent);transition:background .15s, transform .15s}
+.contact-icons a:hover{background:#38291d;transform:translateY(-2px);text-decoration:none}
+.contact-icons a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.contact-icons img{display:block;width:34px;height:34px}
+@media(prefers-reduced-motion:reduce){.contact-icons a{transition:none}.contact-icons a:hover{transform:none}}
+.farm-cover img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.farm-cover:after{display:none}
+.fluffy-cover img{object-position:50% 26%;image-rendering:pixelated}
+
+/* HYPERLIINK vertical video gallery */
+.project-video-gallery{margin:24px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.project-video-gallery figure{margin:0;min-width:0}
+.project-video-gallery video{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:contain;background:#101010;border:1px solid var(--line);border-radius:3px}
+.project-video-gallery figcaption{font-size:13px;color:var(--muted);margin-top:7px}
+@media(max-width:480px){.project-video-gallery{grid-template-columns:1fr;gap:20px;max-width:330px;margin-inline:auto}}
+.hyper-hero-image{margin-bottom:9px;width:100%}.hyper-hero-image img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.uel-publication{margin:24px 0 0}.uel-publication a{display:block;width:fit-content;max-width:100%}.uel-publication .inline-link{display:inline-block;margin-bottom:12px}.uel-publication img{display:block;width:680px;max-width:100%;height:auto;border:1px solid var(--line)}.uel-publication a:hover img{border-color:var(--accent)}
+.uel-publication .publication-title{display:inline-flex;align-items:center;gap:7px}.publication-title svg{flex:none;vertical-align:middle}
+
+/* Responsive improvements: preserve every section and all project media. */
+.wrap, .hero-copy, .project > *, .bodygrid > *, .pair > *, .facts > * {min-width:0}
+img, video {max-width:100%}
+.hero h1, .case h1, .project h3, .facts strong {overflow-wrap:anywhere}
+.navlinks a, .back, .endlinks a, .side a, .project .inline-link, .hero .inline-link {display:inline-flex;align-items:center;min-height:44px}
+.side a {display:flex;line-height:1.4}
+.project-video-gallery video {width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
+.contact-icons a {min-width:48px;min-height:48px}
+@media(max-width:850px){
+ .wrap{padding-inline:clamp(16px,4.5vw,36px)}
+ header nav{flex-direction:column;align-items:stretch;gap:6px;padding-block:12px}
+ .navlinks{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:0;justify-content:flex-start;font-size:14px}
+ .brand{align-self:flex-start;min-height:32px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+ .bodygrid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+ .side{display:block;position:static;padding:16px 0 10px;border-block:1px solid var(--line)}
+ .side h3{margin-bottom:6px;color:var(--ink);font-size:16px}
+ .side a{display:flex;margin:0;padding:6px 0;color:var(--muted)}
+ .case .wide{aspect-ratio:16/9}
+ .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+ .facts > div:last-child{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:minmax(0,1fr);padding:26px 0 36px;gap:24px}
+ .hero-portrait{width:100%;max-width:350px;aspect-ratio:708/743;justify-self:center}
+ .hero-portrait img{object-fit:contain}
+ .hero h1{font-size:clamp(34px,9vw,48px);line-height:1.1}
+ .hero .kicker{font-size:clamp(20px,5.7vw,28px)}
+ .hero h2{font-size:clamp(18px,5vw,23px)}
+ .hero-copy p,.about p,.main p,.main li,.case .lede{font-size:16px}
+ .project,.about,.pair{grid-template-columns:minmax(0,1fr)}
+ .project{gap:15px}
+ .project .media{width:100%}
+ .case h1{font-size:clamp(32px,9vw,44px);line-height:1.12}
+ .case{padding:22px 0 40px}
+ .back{margin-bottom:18px}
+ .main section{margin-bottom:30px}
+ .contact-icons{gap:16px}
+ .loop{justify-content:flex-start;gap:8px 10px}
+ .endlinks{padding-top:12px}
+ footer .wrap{gap:8px}
+}
+@media(max-width:480px){
+ .navlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .navlinks a{white-space:normal;font-size:14px;line-height:1.3}
+ .project-video-gallery{grid-template-columns:minmax(0,1fr);max-width:340px;width:100%;gap:20px;margin-inline:auto}
+ .facts{grid-template-columns:minmax(0,1fr);gap:12px}
+ .facts > div:last-child{grid-column:auto}
+ .uel-publication a{width:100%}
+}
+
+
+/* Compact mobile navigation; existing desktop header is preserved. */
+.mobile-actions,.mobile-menu{display:none}
+.mobile-menu[hidden]{display:none!important}
+@media(max-width:850px){
+ html{scroll-padding-top:76px}
+ .site-header{position:sticky;top:0;z-index:20;background:#101010;box-shadow:0 3px 12px #0003}
+ .site-header nav{position:relative;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;min-height:64px;padding-block:8px;gap:8px}
+ .site-header .brand{display:flex;flex-direction:column;align-items:flex-start;align-self:center;justify-content:center;gap:2px;min-height:44px;font-size:16px;line-height:1.1;white-space:nowrap}
+ .site-header .brand span{font-size:12px;line-height:1.2}
+ .site-header .navlinks{display:none}
+ .mobile-actions{display:flex;align-items:center;gap:6px;flex:none}
+ .mobile-actions a,.menu-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:5px;padding:0 9px;font-size:13px;line-height:1;white-space:nowrap}
+ .quick-projects{color:var(--accent);font-weight:600}
+ .menu-toggle{border:1px solid var(--line);border-radius:5px;background:#242424;color:var(--ink);cursor:pointer}
+ .menu-toggle[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+ .menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ .menu-toggle .menu-close,.menu-toggle[aria-expanded=true] .menu-lines{display:none}
+ .menu-toggle[aria-expanded=true] .menu-close{display:block}
+ .mobile-menu:not([hidden]){display:block;position:absolute;top:100%;left:0;right:0;padding:8px clamp(16px,4.5vw,36px) 16px;background:#101010;border-block:1px solid var(--line);box-shadow:0 10px 18px #0005;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+ .mobile-menu a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 4px;font-size:15px;color:var(--ink);line-height:1.4}
+ .mobile-menu a[aria-current]{color:var(--accent);font-weight:600}
+ .mobile-menu-group{border-block:1px solid var(--line);padding:4px 0;margin:4px 0}
+ .mobile-menu .mobile-group-title{color:var(--accent);font-weight:600}
+ .mobile-menu .project-nav{padding-left:16px;color:var(--muted);font-size:14px}
+ .mobile-menu .project-nav[aria-current]{color:var(--accent)}
+ .main section{scroll-margin-top:12px}
+}
+@media(max-width:700px){
+ .hero-portrait{max-width:200px}
+ .hero{gap:20px;padding-top:24px}
+}
+@media(max-width:360px){
+ .site-header .brand{font-size:14px}
+ .mobile-actions{gap:3px}
+ .mobile-actions a,.menu-toggle{padding-inline:6px;font-size:12px}
+}
+
+/* Compatibility: static content and native mobile menu, no script required to read any project. */
+.case{display:block;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+.mobile-disclosure{display:none}
+.mobile-disclosure summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mobile-disclosure summary::-webkit-details-marker{display:none}
+.mobile-disclosure:not([open]) .mobile-menu{display:none!important}
+.mobile-disclosure[open] .menu-toggle{border-color:var(--accent);color:var(--accent)}
+.mobile-disclosure[open] .menu-lines{display:none}
+.mobile-disclosure[open] .menu-close{display:block}
+@media(max-width:850px){
+ .mobile-disclosure{display:block}
+ .mobile-disclosure[open] .mobile-menu{display:block}
+ .site-header .mobile-menu{max-height:calc(100vh - 76px);overflow-y:auto}
+ .site-header nav{padding-left:16px;padding-right:16px}
+ .mobile-menu a{touch-action:manipulation}
+ .site-header .brand,.mobile-actions{min-width:0}
+ .case,#work,#about,#contact,.main section{scroll-margin-top:12px}
+}
+/* Older Android WebViews may not support aspect-ratio. Reserve real space for the media. */
+@supports not (aspect-ratio: 1 / 1){
+ .media{height:0;padding-bottom:56.25%}
+ .media .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:auto}
+ .pair .media{padding-bottom:75%}
+ .hero-portrait{height:0;padding-bottom:98%}
+ @media(max-width:700px){.hero-portrait{height:210px;padding-bottom:0}}
+ .project-video-gallery video{height:auto}
+}
+
+/* Android-safe mobile disclosure: the expanded menu occupies normal layout space. */
+@media(max-width:850px){
+ .site-header{position:relative;z-index:1000;isolation:isolate}
+ .site-header nav{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(48px,auto) auto;gap:0;align-items:center;padding-block:8px}
+ .site-header .brand{grid-column:1;grid-row:1;min-width:0;white-space:normal}
+ .mobile-actions{display:contents}
+ .mobile-actions .quick-projects{grid-column:2;grid-row:1;margin-right:84px}
+ .mobile-disclosure{grid-column:1/-1;grid-row:2;min-width:0;width:100%;margin:0;position:static}
+ .mobile-disclosure .menu-toggle{position:absolute;right:16px;top:10px;min-height:44px;display:inline-flex}
+ .mobile-disclosure[open] .mobile-menu{position:static;top:auto;left:auto;right:auto;width:100%;margin-top:8px;padding:4px 0 8px;max-height:calc(100vh - 92px);overflow-y:auto;box-shadow:none;background:#101010;border-bottom:0;z-index:auto}
+ .hero-portrait{z-index:0;isolation:isolate}
+ html{scroll-padding-top:12px}
+}
+@media(max-width:360px){.mobile-actions .quick-projects{margin-right:75px}.site-header .brand{font-size:14px}}
+
+/* Header layout */
+.site-header .brand{display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex-shrink:0;text-decoration:none}
+
+.site-header .brand-copy{display:block;color:var(--ink);font-size:inherit;line-height:1.2;font-weight:700}
+.site-header .brand-copy strong{font-weight:700}
+.site-header .brand-copy span{font-weight:400;color:var(--accent)}
+@media(max-width:850px){
+ .site-header .brand{gap:7px;min-width:0;flex-shrink:1;align-items:center;white-space:normal}
+ 
+ .site-header .brand-copy{font-size:14px;line-height:1.15;min-width:0;color:var(--ink)}
+ .site-header .brand-copy span{display:block;font-size:11px;margin-top:2px}
+}
+@media(max-width:360px){
+ .site-header .brand{gap:5px}
+ 
+ .site-header .brand-copy{font-size:12px}
+ .site-header .brand-copy span{font-size:10px}
+}
+
+/* Responsive header layout */
+
+
+.site-header .brand{gap:0}
+@media(max-width:850px){.site-header .brand-copy{font-size:16px}.site-header .brand-copy span{font-size:12px}}
+
+@media(max-width:360px){.site-header .brand-copy{font-size:14px}.site-header .brand-copy span{font-size:11px}}
+
+/* Farming walkthrough: native playback, responsive on desktop and mobile. */
+.farm-walkthrough{margin:0 0 30px;width:100%;min-width:0}.farm-walkthrough video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1590/894;object-fit:contain;background:#101010;border:1px solid var(--line);border-radius:3px}
+
+/* Original Blueprint evidence: natural aspect ratios and native, script-free inspection. */
+#farm-planting h3{font-size:19px;margin:26px 0 9px;letter-spacing:-.02em}
+.bp-evidence{margin:20px 0 30px;min-width:0;max-width:100%}
+.bp-preview{display:block;width:100%;height:auto;border:1px solid var(--line);background:#202020}
+.bp-evidence figcaption{font-size:13px;color:var(--muted);margin:8px 0 4px}
+.bp-zoom{margin-top:6px;min-width:0;max-width:100%}
+.bp-zoom summary{color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;min-height:44px;padding:10px 0;overflow-wrap:anywhere}
+.bp-scroll{max-width:100%;overflow:auto;overscroll-behavior-x:contain;border:1px solid var(--line);background:#202020}
+.bp-scroll img{display:block;max-width:none;width:auto;height:auto}
+.bp-scroll:focus-visible,.bp-zoom summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Mobile Blueprint inspection: bounded native two-axis scrolling. */
+.bp-scroll{max-height:65vh;max-height:65dvh;overflow:auto;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-color:#f2a04b #222;scrollbar-width:auto}
+.bp-scroll img{max-width:none;max-height:none;object-fit:initial}
+.bp-zoom[open] summary{color:var(--ink)}
+.bp-inspect-hint{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin:0 0 8px;overflow-wrap:break-word}
+.bp-close-hint{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+@media(max-width:900px){#farm-iteration .pair{grid-template-columns:minmax(0,1fr)}.bp-scroll{max-height:55vh;max-height:55dvh}.bp-zoom summary{padding:12px 0}}
+
+/* Explicit native open / minimise control, including when scripts are disabled. */
+.bp-zoom > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;min-height:48px;padding:11px 14px!important;border:1px solid var(--line);border-radius:5px;background:#202020;list-style:none;color:var(--accent)}
+.bp-zoom > summary::-webkit-details-marker{display:none}
+.bp-zoom > summary .bp-close-label{display:none}
+.bp-zoom[open] > summary .bp-open-label{display:none}
+.bp-zoom[open] > summary .bp-close-label{display:inline}
+.bp-zoom > summary .bp-toggle-icon{flex:0 0 auto;font-size:21px;line-height:1;color:var(--accent)}
+.bp-zoom > summary .bp-toggle-icon::before{content:"+"}
+.bp-zoom[open] > summary .bp-toggle-icon::before{content:"−"}
+.bp-zoom[open] > summary{color:var(--accent);border-color:var(--accent)}
+
+/* Paw Map: one continuous frame with the original sketch and character artwork. */
+#fluffy .paw-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:0;align-items:stretch;justify-items:stretch;padding:0;min-width:0;overflow:hidden;background:#242424}
+#fluffy .paw-split:after{display:none}
+#fluffy .paw-panel{position:relative;min-width:0;min-height:0;overflow:hidden;background:#242424}
+#fluffy .paw-panel+ .paw-panel{border-left:1px solid var(--line)}
+#fluffy .paw-sketch{background:#888}
+#fluffy .paw-panel img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+
+/* Paw Map: evidence media, natural image proportions and native mobile inspection. */
+#fluffy .main{min-width:0}
+#fluffy .paw-documentation,#fluffy .paw-walkthrough{margin:20px 0 0;min-width:0;max-width:100%}
+#fluffy .paw-documentation>img{display:block;width:100%;max-width:100%;max-height:620px;height:auto;object-fit:contain;background:#747474;border:1px solid var(--line)}
+#fluffy .paw-walkthrough video{display:block;width:100%;max-width:100%;height:auto;background:#101010;border:1px solid var(--line);border-radius:3px}
+#fluffy .paw-documentation figcaption,#fluffy .paw-walkthrough figcaption{color:var(--muted);font-size:13px;line-height:1.5;margin:8px 0 10px}
+#fluffy .paw-character-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px;align-items:center}
+#fluffy .paw-character-art figure{margin:0;min-width:0;border:1px solid var(--line);background:#202020}
+#fluffy .paw-character-art img{display:block;width:100%;height:auto;max-width:100%}
+@media(max-width:700px){#fluffy .paw-character-art{grid-template-columns:minmax(0,1fr)}#fluffy .paw-documentation>img{max-height:none}}
+
+/* RFA: restrained media placeholders using the portfolio's existing project frames. */
+.media.rfa-cover{box-sizing:border-box;background:#121212;border-color:var(--line);min-height:0;display:block;padding:0;overflow:hidden}
+.media.rfa-cover:after{display:none}
+.rfa-cover img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.03)}
+.rfa-badge{position:absolute;left:14px;top:14px;background:#f2a04b;border:1px solid #f2a04b;color:#151515;font-size:12px;letter-spacing:.04em;padding:7px 10px;border-radius:999px;z-index:2}
+.rfa-caption{margin:8px 0 30px;color:var(--muted);font-size:12px}
+.rfa-inline-media{margin:0 0 26px;border:1px solid var(--line);background:#121212;overflow:hidden}
+.rfa-inline-media img{display:block;width:100%;height:auto;max-height:680px;object-fit:cover}
+@media(max-width:700px){.rfa-badge{left:10px;top:10px;font-size:11px;padding:6px 9px}.rfa-inline-media img{max-height:none}}
+
+/* RFA documentary photography and proposed room imagery. Keep all media uncropped. */
+#rfa .rfa-photo{margin:22px 0 24px;min-width:0}
+#rfa .rfa-photo img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;background:#0c0c0c;border:1px solid var(--line);box-sizing:border-box}
+#rfa .rfa-photo figcaption{font-size:13px;line-height:1.5;color:var(--muted);margin:9px 0 0}
+#rfa .rfa-concept-gallery{margin:22px 0 24px;min-width:0}
+#rfa .rfa-room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+#rfa .rfa-room-grid figure{margin:0;min-width:0}
+#rfa .rfa-room-grid img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;box-sizing:border-box;background:#050505;border:1px solid var(--line)}
+#rfa .rfa-room-grid figcaption{font-size:12px;color:var(--muted);line-height:1.45;margin:7px 0 0}
+#rfa .rfa-room-grid .rfa-room-lead{grid-column:1 / -1}
+#rfa .rfa-room-grid .rfa-room-lead img{aspect-ratio:16/9}
+@media(max-width:640px){#rfa .rfa-room-grid{grid-template-columns:1fr;gap:18px}#rfa .rfa-room-grid .rfa-room-lead{grid-column:auto}}
+
+#rfa .facts strong{font-weight:400}
+
+/* Social links at the end of every project, using the existing homepage icon style. */
+.project-social{border-top:1px solid var(--line);padding:24px 0 0;margin-top:26px}
+.project-social h2{margin:0;color:var(--ink);font-weight:500;font-size:22px;line-height:1.35}
+.project-social .contact-icons{margin-top:12px;gap:14px}
+.project-social .contact-icons a{min-height:52px;min-width:52px}
+@media(max-width:700px){.project-social{margin-top:20px;padding-top:20px}.project-social h2{font-size:21px}.project-social .contact-icons{gap:10px}}
+
+/* About Myself: approved scannable layout (2026-12-09). */
+#about{padding:36px 0 37px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2fr);gap:30px}
+#about h2{font-size:29px;letter-spacing:-.035em;line-height:1.2;margin:0;font-weight:600}
+#about .about-body{min-width:0;max-width:none}
+#about p.about-lead{font-size:19px;line-height:1.45;color:var(--ink);margin:0 0 24px;max-width:680px}
+#about .about-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;row-gap:28px}
+#about .about-section{min-width:0}
+#about .about-section h3{color:var(--accent);font-size:13px;letter-spacing:.02em;font-weight:500;margin:0 0 8px}
+#about .about-section p{font-size:15px;line-height:1.6;margin:0;color:var(--muted)}
+@media(max-width:700px){#about{grid-template-columns:1fr;gap:20px;padding:27px 0 34px}#about h2{font-size:26px}#about p.about-lead{font-size:18px;margin-bottom:23px}#about .about-sections{grid-template-columns:1fr;gap:21px}#about .about-section p{font-size:15px}}
+
+/* Larger top-left portfolio title: preserves native Android menu layout. */
+.site-header .brand-copy{font-size:24px;line-height:1.15}
+.site-header .brand-copy span{font-size:17px}
+@media(max-width:850px){
+  .site-header .brand .brand-copy{font-size:20px;line-height:1.14}
+  .site-header .brand .brand-copy span{font-size:13px}
+}
+@media(max-width:360px){
+  .site-header .brand .brand-copy{font-size:18px}
+  .site-header .brand .brand-copy span{font-size:12px}
+}
+
+/* Position the About Myself heading halfway alongside the introduction on desktop. */
+@media (min-width:701px){
+  #about > h2{align-self:center;}
+}
+@media (max-width:700px){
+  #about > h2{align-self:start;}
+}
+
+/* Stable single-file navigation, including Android viewers without JavaScript.
+   Original artwork, media, project copy and styling remain intact. */
+main.wrap > article.case{display:none!important}
+main.wrap > article.case:target{display:block!important}
+main.wrap > article.case:target ~ #homeview{display:none!important}
+@supports selector(:has(*)) {
+  main.wrap > article.case:has(:target){display:block!important}
+  main.wrap > article.case:has(:target) ~ #homeview{display:none!important}
+}
+/* Prevent the enlarged project title from colliding with mobile controls. */
+@media(max-width:850px){html{scroll-behavior:auto!important}}
+@media(max-width:850px){.site-header .brand-copy{min-width:0;overflow-wrap:break-word}}
+
+/* Reliable email alternatives when local Android/HTML viewers cannot dispatch mailto: links. */
+.contact-icons .email-access{flex-basis:100%;width:100%;margin:0;padding:0;color:var(--muted);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.contact-icons .email-access a{display:inline;min-width:0;min-height:0;width:auto;height:auto;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;border-radius:0;transition:none}
+.contact-icons .email-access a:hover{background:none;transform:none}
+@media(max-width:360px){.contact-icons .email-access{font-size:12px}.email-divider{margin-inline:2px}}
+</style></head><body>
+
+<header class="site-header"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home" aria-label="Pedro Mandelli — Portfolio home"><span class="brand-copy"><strong>Pedro Mandelli</strong> <span>Portfolio</span></span></a><div class="navlinks"><a href="#home">Portfolio</a><a href="#rfa">RFA</a><a href="#hyper">HYPERLIINK</a><a href="#farm">Farming mechanic</a><a href="#fluffy">Paw Map</a><a href="#about">About</a></div><div class="mobile-actions"><a class="quick-projects" href="#work">Projects</a><details class="mobile-disclosure"><summary class="menu-toggle"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="menu-lines" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-close" d="m6 6 12 12M18 6 6 18"/></svg><span>Menu</span></summary><div id="mobile-menu" class="mobile-menu"><a href="#home">Home</a><div class="mobile-menu-group"><a class="mobile-group-title" href="#work">My projects <span aria-hidden="true">→</span></a><a class="project-nav" href="#rfa">RFA — Immersive Research Room</a><a class="project-nav" href="#hyper">HYPERLIINK</a><a class="project-nav" href="#farm">Farming Mechanic</a><a class="project-nav" href="#fluffy">Paw Map / Captain Fluffy</a></div><a href="#about">About myself</a><a href="#contact">Contact / Follow more</a></div></details></div></nav></header>
+<main class="wrap"><article class="case" id="rfa" aria-label="RFA project details"><a class="back" href="#work">← Back to projects</a><p class="kicker">Immersive experience · Team project · Ongoing</p><h1>RFA — Regenerative Fashion Archive</h1><p class="lede">The Regenerative Fashion Archive (RFA) began in 2023 and is still in development in 2026, spanning archive, exhibition and immersive research work. I joined during my final academic year in 2026 to help create an Unreal Engine prototype for the future immersive experience.</p><div class="facts"><div><span>My role</span><strong>Unreal Engine immersive experience development</strong></div><div><span>Joined</span><strong>2026 · Final academic year</strong></div><div><span>Project Leads</span><strong>Patrick Girard Quinnell and Wesley Hartwell</strong></div></div><div class="media rfa-cover wide" role="img" aria-label="RFA ongoing project prototype visual"><span class="rfa-badge">ONGOING PROJECT</span><img src="assets/image-6b4ae2e4ef347d55.png" alt="RFA particle-based screen visual prototype"></div><p class="rfa-caption">Current visual from my Unreal Engine prototype for RFA.</p><div class="bodygrid"><aside class="side"><h3>In this project</h3><a href="#rfa-background">What is RFA?</a><a href="#rfa-joining">Where I joined</a><a href="#rfa-contribution">My contribution</a><a href="#rfa-room">Immersive room concept</a><a href="#rfa-next">China collaboration and next steps</a></aside><div class="main"><section id="rfa-background"><h2>What is RFA?</h2><p>The Regenerative Fashion Archive started in 2023 with the Umbro China project. Under the guidance of project lead Patrick Girard Quinnell, the early work centred on digital outputs, technology and installation. The archive later expanded through printed matter, exhibitions and digital experiments.</p><p>The project is not limited to fashion or game students. Its wider aim is to connect research held in CKAN, the Comprehensive Knowledge Archive Network, so that different academic work can be explored through a shared system. The current direction turns the archive into live experiences, including a visualiser and an immersive space still being developed.</p><p>The immersive room is not yet an established physical installation. It is an ongoing effort to create a dedicated space where archive material and research can be experienced more publicly.</p><figure class="rfa-photo"><img src="assets/image-001257e85bcde24f.webp" width="1096" height="666" alt="Runway presentation at the University of East London BA Fashion Show in 2024" loading="eager" decoding="async"><figcaption>UEL BA Fashion Show, 2024</figcaption></figure></section><section id="rfa-joining"><h2>Where I joined</h2><p>I joined RFA in 2026, during my final academic year. The project had been developing since 2023, and my role focuses on the current immersive work rather than the earlier archive and exhibition outputs.</p><p>I was invited to help create and develop an Unreal Engine project that will later be used as part of the projections within the room.</p></section><section id="rfa-contribution"><h2>My contribution</h2><p>At this stage, I have already created a prototype in Unreal Engine that includes some elements of the final idea. My work is focused on helping shape how the archive can be translated into a spatial and visual experience rather than only a database or exhibition display.</p><p>As the project develops further, I want to continue documenting what I build and refine, so that my contribution to the collaborative work remains clear.</p></section><section id="rfa-room"><h2>Immersive room concept</h2><p>These visuals show the proposed direction for a physical Immersive Research Room. The design explores how projected, coloured particles could surround visitors and make the research archive feel like a space they can enter. The room is still in development, rather than an installed public experience.</p><div class="rfa-concept-gallery"><div class="rfa-room-grid"><figure class="rfa-room-lead"><img src="assets/image-95e69236173767e3.webp" width="1600" height="900" alt="Concept view from inside the proposed room, showing glowing particles projected across the surrounding walls" loading="eager" decoding="async"><figcaption>Proposed room — interior visualisation</figcaption></figure><figure><img src="assets/image-3920aea9b5082a1d.webp" width="1600" height="900" alt="Perspective overview showing four projection walls and the central search station" loading="eager" decoding="async"><figcaption>Projection and interaction layout</figcaption></figure><figure><img src="assets/image-18d1ecbce50ba09e.webp" width="1600" height="900" alt="Top-down schematic showing the projected walls and central search area" loading="eager" decoding="async"><figcaption>Top-down room layout</figcaption></figure><figure><img src="assets/image-9d09a1f332e73627.webp" width="1600" height="900" alt="Example particle visualisation of research entries and coloured Sustainable Development Goal categories" loading="eager" decoding="async"><figcaption>Particle visualisation direction</figcaption></figure></div></div></section><section id="rfa-next"><h2>China collaboration and next steps</h2><p>With collaboration and support from the University of East London, I have been invited to visit Guangdong Industry Polytechnic University in China to present the project.</p><p>The long-term intention is to continue developing the work toward a physical immersive space that can eventually be accessible to the public. At the moment, this remains an ongoing project rather than a completed installation.</p></section></div></div><div class="endlinks"><a class="inline-link" href="#work">← All projects</a></div><section class="project-social" aria-label="Follow more and contact"><h2>Follow more</h2><div class="contact-icons"><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli (open email app)" title="Open your email app"><img src="assets/image-6687c89a46cb000f.svg" alt="Email" width="34" height="34"></a><a href="https://www.linkedin.com/in/pedro-jorge-mandelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn profile"><img src="assets/image-8295112a1e7fcd01.svg" alt="LinkedIn" width="34" height="34"></a><a href="https://github.com/pedrojmandelli" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><img src="assets/image-b120816b8d0d0d60.svg" alt="GitHub" width="34" height="34"></a><a href="https://drive.google.com/file/d/1XhXhHNZ4IrYcYd23_L7ZS3CIIGbRfLRz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View my CV (PDF)" title="View my CV (PDF)"><img src="assets/image-7533919512f8ff57.svg" alt="CV" width="34" height="34"></a><p class="email-access"><span>Email: </span><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli">pj.mandelli@gmail.com</a><span class="email-divider" aria-hidden="true"> · </span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pj.mandelli%40gmail.com" target="_blank" rel="noopener noreferrer">Compose in Gmail</a></p></div></section></article><article class="case" id="farm" aria-label="Project details"><a class="back" href="#work">← Back to projects</a><p class="kicker">Gameplay systems · Personal project</p><h1>Farming Mechanic Prototype</h1><p class="lede">For this personal project, I challenged myself to develop a farming mechanic in Unreal Engine within one month. My focus was on connecting inventory, planting, crop growth and harvesting into a functional gameplay loop. During development, I decided to revisit my inventory system rather than rush to complete every feature I had planned.</p><div class="facts"><div><span>My role</span><strong>Gameplay design and Blueprint implementation</strong></div><div><span>Engine</span><strong>Unreal Engine</strong></div><div><span>Duration</span><strong>One month</strong></div></div><figure class="farm-walkthrough"><video controls autoplay loop muted playsinline webkit-playsinline webkit-playsinline preload="metadata" width="1590" height="894" poster="assets/image-eb7a518ada09d7bf.jpg" aria-label="Farming Mechanic gameplay walkthrough"><source src="assets/video-98c93f24a7f0f049.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure><div class="bodygrid"><aside class="side"><h3>In this project</h3><a href="#farm-overview">What I wanted to build</a><a href="#farm-implementation">How the system works</a><a href="#farm-planting">Planting system — Technical iteration</a><a href="#farm-iteration">Why I revisited the inventory</a><a href="#farm-testing">What I would show next</a></aside><div class="main"><section id="farm-overview"><h2>What I wanted to build</h2><p>I set myself a one-month challenge to create a small farming prototype. Rather than attempting to develop a complete farming game, I wanted to focus on its core mechanics and understand how they could work together.</p><p>The initial idea included an inventory system, planting seeds, growing crops and harvesting them, with crop quality as an additional planned feature. This gave me an opportunity to explore both the design of a gameplay loop and the technical work needed to make its different systems communicate.</p></section><section id="farm-implementation"><h2>How the system works</h2><p>One of the aspects I found interesting about this project was how much a simple farming mechanic depends on other systems. The inventory is connected to planting, crop growth and the items received through harvesting. Each feature needs to work on its own as well as within the wider gameplay loop.</p><p>During the project I explored Unreal Engine tools such as Data Tables, Blueprint Interfaces, Event Dispatchers and Widget Blueprints. The diagram below illustrates the intended relationship between the mechanics; the exact implementation should be demonstrated through my original Blueprint screenshots.</p><figure class="arch-figure"><svg class="arch-svg" viewBox="0 0 980 540" role="img" aria-label="Illustrative farming system architecture diagram"><defs><marker id="arch-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f2a04b"/></marker><marker id="arch-arrow-soft" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9a9a9a"/></marker></defs><rect x="28" y="28" width="924" height="484" rx="22" fill="#121212" stroke="#313131"/><text x="54" y="72" class="arch-small">ILLUSTRATIVE SYSTEM ARCHITECTURE</text><text x="54" y="96" class="arch-sub">Gameplay loop supported by data, communication and UI systems</text>
+<rect x="56" y="132" width="194" height="88" rx="18" class="arch-box"/><text x="78" y="166" class="arch-text">Inventory System</text><text x="78" y="186" class="arch-sub"><tspan x="78" dy="0">stores seeds, tools and</tspan><tspan x="78" dy="15">harvested items</tspan></text>
+<rect x="292" y="132" width="176" height="88" rx="18" class="arch-box"/><text x="314" y="166" class="arch-text">Planting Logic</text><text x="314" y="186" class="arch-sub"><tspan x="314" dy="0">checks plot state and</tspan><tspan x="314" dy="15">selected seed</tspan></text>
+<rect x="510" y="132" width="180" height="88" rx="18" class="arch-box"/><text x="532" y="166" class="arch-text">Crop Actor</text><text x="532" y="186" class="arch-sub"><tspan x="532" dy="0">spawned crop instance</tspan><tspan x="532" dy="15">in the world</tspan></text>
+<rect x="732" y="132" width="192" height="88" rx="18" class="arch-box"/><text x="754" y="166" class="arch-text">Harvest Logic</text><text x="754" y="186" class="arch-sub"><tspan x="754" dy="0">returns produce back</tspan><tspan x="754" dy="15">to the player</tspan></text>
+
+<path d="M250 176 H282" class="arch-line"/><path d="M468 176 H500" class="arch-line"/><path d="M690 176 H722" class="arch-line"/><path d="M828 220 C828 258 786 278 718 278 H184 C122 278 96 254 96 226 V224" class="arch-line"/>
+<text x="772" y="255" class="arch-small">items added back</text>
+
+<rect x="72" y="332" width="182" height="80" rx="16" class="arch-soft"/><text x="94" y="362" class="arch-text">Data Tables</text><text x="94" y="382" class="arch-sub"><tspan x="94" dy="0">seed, crop and item</tspan><tspan x="94" dy="15">definitions</tspan></text>
+<rect x="298" y="332" width="212" height="80" rx="16" class="arch-soft"/><text x="320" y="362" class="arch-text">Widget Blueprint UI</text><text x="320" y="382" class="arch-sub"><tspan x="320" dy="0">inventory display and</tspan><tspan x="320" dy="15">player feedback</tspan></text>
+<rect x="554" y="332" width="184" height="80" rx="16" class="arch-soft"/><text x="576" y="362" class="arch-text">Blueprint Interface</text><text x="576" y="382" class="arch-sub"><tspan x="576" dy="0">communication between</tspan><tspan x="576" dy="15">systems</tspan></text>
+<rect x="760" y="332" width="164" height="80" rx="16" class="arch-soft"/><text x="782" y="362" class="arch-text">Event Dispatchers</text><text x="782" y="382" class="arch-sub"><tspan x="782" dy="0">broadcast state</tspan><tspan x="782" dy="15">changes and updates</tspan></text>
+
+<path d="M163 332 V230" class="arch-dash"/><path d="M404 332 V230" class="arch-dash"/><path d="M646 332 V230" class="arch-dash"/><path d="M842 332 V230" class="arch-dash"/>
+
+<rect x="76" y="444" width="858" height="56" rx="16" class="arch-pill"/><text x="102" y="465" class="arch-text">Core loop:</text><text x="188" y="470" class="arch-sub"><tspan x="188" dy="0">Select seed in inventory → plant in plot → crop grows over time</tspan><tspan x="188" dy="15">→ harvest returns item(s) to inventory</tspan></text></svg></figure></section><section id="farm-planting"><h2>Planting system — Technical iteration</h2><p>When I first developed the planting system, my main goal was to get crops to spawn in the correct plots. As the project progressed, I found it difficult to identify which plants were present and what type of crop was planted. I wanted to prepare the system for future updates where individual plants could have their own interactions.</p><h3>Initial implementation</h3><p>My first approach checked whether a plot was available, retrieved the seed data from the <strong>DT Plants</strong> Data Table and spawned a crop at the selected plot's world transform. I used a map called <strong>Plot Naming</strong> to keep track of the planting information. As other Blueprints also used the term “plot”, I found this naming increasingly confusing.</p><figure class="bp-evidence"><img class="bp-preview" src="assets/image-340ad492dffab894.png" width="1435" height="736" alt="Original planting Blueprint showing availability checks, the Plot Naming map, Data Table lookup and crop spawning."><figcaption>First draft of the planting system.</figcaption><details class="bp-zoom"><summary><span class="bp-open-label">View original picture (full resolution)</span><span class="bp-close-label">Minimise picture</span><span class="bp-toggle-icon" aria-hidden="true"></span></summary><div class="bp-scroll" tabindex="0" aria-label="Full resolution Blueprint, scroll horizontally to inspect"><img src="assets/image-340ad492dffab894.png" width="1435" height="736" alt="Original planting Blueprint showing availability checks, the Plot Naming map, Data Table lookup and crop spawning."></div></details></figure><h3>Revised implementation</h3><p>I renamed the map to <strong>Plot Crop Mapping</strong> to make its purpose clearer and revised the logic to keep track of the spawned crop and its associated plot. I retained the existing Game Instance setup, although it is not visible in the revised screenshot. I also introduced the <strong>UpdatePlots</strong> event for time-based events, interactions and, particularly, removing crops after harvesting. The revised graph includes logic to restore plot availability, remove the map entry and destroy the crop actor.</p><p>I chose component tags to manage plot availability because I wanted flexibility when connecting the planting and inventory systems and introducing new mechanics. On the character side, a system reads the player's upgrades, performs the relevant calculations and sends arrays of information to the receiving system to apply the changes.</p><figure class="bp-evidence"><img class="bp-preview" src="assets/image-86ff1055d098f54c.png" width="1412" height="745" alt="Revised planting Blueprint showing separated planting checks, tag removal, crop spawning and mapping, and UpdatePlots cleanup."><figcaption>Revised planting system, with commented sections for planting, tracking and crop removal.</figcaption><details class="bp-zoom"><summary><span class="bp-open-label">View original picture (full resolution)</span><span class="bp-close-label">Minimise picture</span><span class="bp-toggle-icon" aria-hidden="true"></span></summary><div class="bp-scroll" tabindex="0" aria-label="Full resolution Blueprint, scroll horizontally to inspect"><img src="assets/image-86ff1055d098f54c.png" width="1412" height="745" alt="Revised planting Blueprint showing separated planting checks, tag removal, crop spawning and mapping, and UpdatePlots cleanup."></div></details></figure><h3>Results and trade-offs</h3><p>After these changes, most of the visual and information-related planting bugs I had encountered were resolved, and using tags made the interactions feel smoother. However, the logic became more complicated, which could make it harder to introduce mechanics that were outside the original scope.</p><p>Before making further changes, I would test the system with custom seeds and additional events. I would also consider moving repeated logic into functions to make the Blueprint easier to read and maintain.</p></section><section id="farm-iteration"><h2>Why I revisited the inventory</h2><p>As I progressed through the project, I decided to return to the inventory system and reconsider how I had built it. With the time available, I had to choose between continuing to add new mechanics and improving the foundation of the prototype.</p><p>I chose to spend time refactoring the inventory. This meant reducing the original scope, but it also gave me the opportunity to reflect on my technical decisions and how I could approach similar systems in the future.</p><div class="pair"><div><h3>Original draft</h3><figure class="bp-evidence"><img class="bp-preview" src="assets/image-beba74c5171fdf76.png" alt="Original draft of the inventory system Blueprint"><figcaption>Original inventory add-item logic.</figcaption></figure><details class="bp-zoom"><summary><span class="bp-open-label">View original picture (full resolution)</span><span class="bp-close-label">Minimise picture</span><span class="bp-toggle-icon" aria-hidden="true"></span></summary><div class="bp-scroll" tabindex="0"><img src="assets/image-beba74c5171fdf76.png" alt="Full-resolution original draft of the inventory system Blueprint"></div></details><p>This first version already handled several important cases, such as checking whether the item was already in the inventory, deciding whether it could be added to an available slot and dealing with overflow when a stack was full.</p></div><div><h3>Later implementation</h3><figure class="bp-evidence"><img class="bp-preview" src="assets/image-808f3b0bd61274c7.png" alt="Later version of the inventory system Blueprint"><figcaption>Inventory System 1.0 — multiple item slots and item overflow.</figcaption></figure><details class="bp-zoom"><summary><span class="bp-open-label">View original picture (full resolution)</span><span class="bp-close-label">Minimise picture</span><span class="bp-toggle-icon" aria-hidden="true"></span></summary><div class="bp-scroll" tabindex="0"><img src="assets/image-808f3b0bd61274c7.png" alt="Full-resolution later version of the inventory system Blueprint"></div></details><p>The later Blueprint keeps the same overall goal, but the logic is expanded and more clearly split into sections such as adding an item from the structure, handling an empty inventory and updating the matching slot when the item already exists.</p></div></div></section><section id="farm-testing"><h2>What I would show next</h2><p>The crop-quality mechanic was part of my original plan, but I did not complete it within the one-month challenge. I would like to revisit this feature and explore how the quality of harvested items could affect the player’s decisions and rewards.</p><p>Looking back, this project is an example of how the development process can change as new challenges arise. My next step would be to test the existing mechanics more systematically and document the improvements with actual gameplay footage.</p></section></div></div><div class="endlinks"><a class="inline-link" href="#work">← All projects</a></div><section class="project-social" aria-label="Follow more and contact"><h2>Follow more</h2><div class="contact-icons"><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli (open email app)" title="Open your email app"><img src="assets/image-6687c89a46cb000f.svg" alt="Email" width="34" height="34"></a><a href="https://www.linkedin.com/in/pedro-jorge-mandelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn profile"><img src="assets/image-8295112a1e7fcd01.svg" alt="LinkedIn" width="34" height="34"></a><a href="https://github.com/pedrojmandelli" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><img src="assets/image-b120816b8d0d0d60.svg" alt="GitHub" width="34" height="34"></a><a href="https://drive.google.com/file/d/1XhXhHNZ4IrYcYd23_L7ZS3CIIGbRfLRz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View my CV (PDF)" title="View my CV (PDF)"><img src="assets/image-7533919512f8ff57.svg" alt="CV" width="34" height="34"></a><p class="email-access"><span>Email: </span><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli">pj.mandelli@gmail.com</a><span class="email-divider" aria-hidden="true"> · </span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pj.mandelli%40gmail.com" target="_blank" rel="noopener noreferrer">Compose in Gmail</a></p></div></section></article><article class="case" id="hyper" aria-label="Project details"><a class="back" href="#work">← Back to projects</a><p class="kicker">Immersive experience · Team project</p><h1>HYPERLIINK</h1><p class="lede">HYPERLIINK was a collaborative project involving an immersive experience for a live event. Working with people from different creative disciplines gave me the opportunity to explore prototype programming, asset integration and Niagara visualisation in Unreal Engine, while contributing to a shared creative vision.</p><div class="facts"><div><span>My role</span><strong>Prototype programming and technical integration</strong></div><div><span>Engine</span><strong>Unreal Engine</strong></div><div><span>Project Leads</span><strong>Patrick Girard Quinnell and Wesley Hartwell</strong></div></div><div class="hyper-hero-image"><img src="assets/image-7c7c8e6884a59242.jpg" alt="HYPERLIINK live event and TLSS Unreal Engine visualisation"></div><div class="bodygrid"><aside class="side"><h3>In this project</h3><a href="#hyper-overview">The project</a><a href="#hyper-implementation">My contribution</a><a href="#hyper-iteration">Technical challenges</a><a href="#hyper-testing">The delivered experience</a></aside><div class="main"><section id="hyper-overview"><h2>The project</h2><p>HYPERLIINK was a collaboration involving the University of East London, TLSS and contributors from different creative disciplines. The project aimed to deliver an immersive experience for a live event rather than a conventional game.</p><p>It was an opportunity to work within a shared creative brief and contribute technical work that needed to fit alongside the ideas and assets developed by other members of the team.</p></section><section id="hyper-implementation"><h2>My contribution</h2><p>My responsibilities included programming the prototype in Unreal Engine, integrating assets and developing a visualisation using Niagara. Working on these elements meant considering both the technical implementation and how it would contribute to the overall experience.</p><p>Unlike a personal prototype, this project required me to work with contributions from other disciplines and consider the needs of the wider team.</p><div class="project-video-gallery" role="group" aria-label="HYPERLIINK project videos"><figure><video controls autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/image-43734fa5edc70258.jpg" aria-label="HYPERLIINK video 1"><source src="assets/video-792410efc2c4fad4.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure><figure><video controls autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/image-8b66c0f1f71c66fe.jpg" aria-label="HYPERLIINK video 2"><source src="assets/video-96d146f3df679ac2.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure><figure><video controls autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/image-e2afb87a1222d17d.jpg" aria-label="HYPERLIINK video 3"><source src="assets/video-a2d59acb1a746348.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure><figure><video controls autoplay loop muted playsinline webkit-playsinline preload="metadata" poster="assets/image-0dcd167a00a97081.jpg" aria-label="HYPERLIINK video 4"><source src="assets/video-e5bb46dc206624e6.mp4" type="video/mp4">Your browser does not support embedded video.</video></figure></div></section><section id="hyper-iteration"><h2>Technical challenges</h2><p>The Niagara visualisation was one of the technical challenges I worked on during HYPERLIINK. I explored unfamiliar aspects of the particle system and carried out independent research to find an approach that suited the project.</p><p>This part of development gave me the opportunity to learn through experimentation, rather than relying entirely on techniques I already knew.</p><div class="pair"><div><div class="media hyper "><div class="placeholder"><svg width="35" height="30" viewBox="0 0 35 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="31" height="26" rx="1"/><circle cx="24" cy="9" r="3"/><path d="M3 23l9-10 7 7 4-4 9 9"/></svg><strong>Early Niagara experiment</strong><small>Insert your own project media here</small></div></div><h3>First approach</h3><p>Explain the specific problem or limitation.</p></div><div><div class="media hyper "><div class="placeholder"><svg width="35" height="30" viewBox="0 0 35 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="31" height="26" rx="1"/><circle cx="24" cy="9" r="3"/><path d="M3 23l9-10 7 7 4-4 9 9"/></svg><strong>Final visualisation</strong><small>Insert your own project media here</small></div></div><h3>Revised approach</h3><p>Explain what changed and why it worked better, if verified.</p></div></div></section><section id="hyper-testing"><h2>The delivered experience</h2><p>The live-event format gave the project a different context from my individual gameplay prototypes. Our work needed to come together for a shared deliverable. For me, this experience is relevant to technical design because it involved implementation, collaboration and adapting to the needs of a wider creative project.</p><div class="uel-publication"><a href="https://www.uel.ac.uk/about-uel/news/2026/may/fashion-gaming-tech-collide-uel" target="_blank" rel="noopener noreferrer"><span class="inline-link publication-title">UEL HYPERLIINK <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg></span><img src="assets/image-af1b12ea0c5abc9a.png" alt="University of East London article: Student projects in focus, featuring the HYPERLIINK project"></a></div></section></div></div><div class="endlinks"><a class="inline-link" href="#work">← All projects</a></div><section class="project-social" aria-label="Follow more and contact"><h2>Follow more</h2><div class="contact-icons"><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli (open email app)" title="Open your email app"><img src="assets/image-6687c89a46cb000f.svg" alt="Email" width="34" height="34"></a><a href="https://www.linkedin.com/in/pedro-jorge-mandelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn profile"><img src="assets/image-8295112a1e7fcd01.svg" alt="LinkedIn" width="34" height="34"></a><a href="https://github.com/pedrojmandelli" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><img src="assets/image-b120816b8d0d0d60.svg" alt="GitHub" width="34" height="34"></a><a href="https://drive.google.com/file/d/1XhXhHNZ4IrYcYd23_L7ZS3CIIGbRfLRz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View my CV (PDF)" title="View my CV (PDF)"><img src="assets/image-7533919512f8ff57.svg" alt="CV" width="34" height="34"></a><p class="email-access"><span>Email: </span><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli">pj.mandelli@gmail.com</a><span class="email-divider" aria-hidden="true"> · </span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pj.mandelli%40gmail.com" target="_blank" rel="noopener noreferrer">Compose in Gmail</a></p></div></section></article><article class="case" id="fluffy" aria-label="Project details"><a class="back" href="#work">← Back to projects</a><p class="kicker">Level design &amp; character concept · First-year university assignments</p><h1>Paw Map / Captain Fluffy</h1><p class="lede">Paw Map was developed during my first academic year in Game Design, while studying Level Design. My goal was to create a cat-inspired adventure level where vertical exploration would encourage the player to reach higher spaces. Captain Fluffy was a complementary character concept inspired by the same theme.</p><div class="facts"><div><span>My role</span><strong>Level design and character concept</strong></div><div><span>Engine</span><strong>Unreal Engine</strong></div><div><span>Context</span><strong>First-year level design assignment</strong></div></div><div class="media fluffy wide paw-split"><div class="paw-panel paw-sketch"><img src="assets/image-f39a4a11701a5d15.png" alt="Original Paw Map level sketch"></div><div class="paw-panel"><img src="assets/image-70eca6ad6059011f.png" alt="Captain Fluffy character artwork"></div></div><div class="bodygrid"><aside class="side"><h3>In this project</h3><a href="#fluffy-overview">The idea behind Paw Map</a><a href="#fluffy-implementation">Designing for vertical exploration</a><a href="#fluffy-iteration">From 2D to 3D</a><a href="#fluffy-testing">What I learned</a><a href="#fluffy-character">Captain Fluffy — Character concept</a></aside><div class="main"><section id="fluffy-overview"><h2>The idea behind Paw Map</h2><p>This project was created during my first academic year as part of my Level Design studies. I wanted to use a theme that felt personal to me, and my passion for cats became the starting point for the level.</p><p>One of the inspirations for the level concept was a cat tower. I was interested in how cats naturally seek higher places, and wanted to translate that behaviour into an adventure-style game where the player would feel encouraged to explore and climb.</p></section><section id="fluffy-implementation"><h2>Designing for vertical exploration</h2><p>I wanted the player to experience the same desire a cat has to reach the highest point in its environment. This influenced my decision to divide the level into distinct vertical spaces, using the layout to help the player understand the intended gameplay and direction of progression.</p><p>The main concept behind Paw Map was a central hub, inspired by the Warp Rooms in <em>Crash Bandicoot 2: Cortex Strikes Back</em>. I wanted the player to return to a familiar space and access different levels through portals, rather than move through a strictly linear sequence.</p><p>The first three numbered areas lead to separate levels where the player would unlock new abilities: Double Jump, Righty Slashy and Lefty Slashy. The fourth area is the boss portal. The map also includes a tutorial area and a shop town.</p><p>Unlike a purely transitional hub, I wanted Paw Map to contain enemies. This would give players a space to practise their newly acquired abilities, experiment with combat and collect resources if needed. The hub would therefore remain part of the gameplay as well as providing access to other levels.</p><figure class="paw-documentation"><img src="assets/image-635eab7dd5149faf.png" alt="Colour-coded top-down Paw Map showing the central hub, ability portals, boss portal, tutorial and shop town" width="1254" height="1254"><figcaption>Colour-coded overview of the intended hub layout and portal areas.</figcaption><details class="bp-zoom"><summary><span class="bp-open-label">View original picture (full resolution)</span><span class="bp-close-label">Minimise picture</span><span class="bp-toggle-icon" aria-hidden="true"></span></summary><div class="bp-scroll" tabindex="0" aria-label="Full-resolution Paw Map"><img src="assets/image-635eab7dd5149faf.png" width="1254" height="1254" alt="Full-resolution colour-coded top-view Paw Map"></div></details></figure></section><section id="fluffy-iteration"><h2>From 2D to 3D</h2><p>I started with a two-dimensional map before developing the layout into a three-dimensional environment in Unreal Engine. During the whiteboxing phase, I quickly realised through playtesting that much of the original scaling did not feel as appealing in 3D as I had imagined it on paper.</p><p>At this stage, I was still working out the scale of the environment and where to position enemies. I used simple placeholder assets to make the level playable early, so I could test the layout without spending too much time on its visual presentation.</p><p>Most of the changes between the 2D layout and the 3D whitebox were driven by quick playtesting sessions and player feedback.</p><figure class="paw-walkthrough"><video controls autoplay loop muted playsinline webkit-playsinline preload="metadata" width="1280" height="720" poster="assets/image-aad8e92cf50e3f4e.jpg" aria-label="Early Paw Map whiteboxing walkthrough"><source src="assets/video-73e20984d549c901.mp4" type="video/mp4">Your browser does not support embedded video.</video><figcaption>Early whiteboxing walkthrough — level scale, enemy placement and placeholder assets in development.</figcaption></figure></section><section id="fluffy-testing"><h2>What I learned</h2><p>The most valuable part of the project was understanding how a theme can influence level structure and player motivation. The idea of a cat seeking higher places gave me a clear reason to focus on verticality rather than treating it as a purely visual choice.</p><p>The whiteboxing phase taught me the importance of testing an idea early. The original map helped me plan the level, but seeing players experience the 3D environment gave me a better understanding of its scale and how the layout felt in practice. If I revisited the project, I would continue testing its navigation, progression and vertical spaces.</p></section><section id="fluffy-character"><h2>Captain Fluffy — Character concept</h2><p>Alongside Paw Map, I developed Captain Fluffy as a complementary character concept. The design came from my passion for cats and my personal interests in films, drawing and game characters, including Studio Ghibli's Porco Rosso.</p><p>This was a more personal creative exercise rather than an extensively researched character design. It gave me an opportunity to explore the same cat-inspired theme through character artwork, alongside my main focus on level design.</p><p>I also experimented with different drawing software and visual approaches, including illustration and pixel art, to develop a better understanding of the possible art style for the game.</p><div class="paw-character-art" aria-label="Captain Fluffy artwork exploring different game art styles"><figure><img src="assets/image-2865a3cdeb87dfec.png" alt="Captain Fluffy illustrated character exploration" width="821" height="678"></figure><figure><img src="assets/image-70eca6ad6059011f.png" alt="Captain Fluffy pixel-art character exploration" width="626" height="626"></figure></div></section></div></div><div class="endlinks"><a class="inline-link" href="#work">← All projects</a></div><section class="project-social" aria-label="Follow more and contact"><h2>Follow more</h2><div class="contact-icons"><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli (open email app)" title="Open your email app"><img src="assets/image-6687c89a46cb000f.svg" alt="Email" width="34" height="34"></a><a href="https://www.linkedin.com/in/pedro-jorge-mandelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn profile"><img src="assets/image-8295112a1e7fcd01.svg" alt="LinkedIn" width="34" height="34"></a><a href="https://github.com/pedrojmandelli" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><img src="assets/image-b120816b8d0d0d60.svg" alt="GitHub" width="34" height="34"></a><a href="https://drive.google.com/file/d/1XhXhHNZ4IrYcYd23_L7ZS3CIIGbRfLRz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View my CV (PDF)" title="View my CV (PDF)"><img src="assets/image-7533919512f8ff57.svg" alt="CV" width="34" height="34"></a><p class="email-access"><span>Email: </span><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli">pj.mandelli@gmail.com</a><span class="email-divider" aria-hidden="true"> · </span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pj.mandelli%40gmail.com" target="_blank" rel="noopener noreferrer">Compose in Gmail</a></p></div></section></article><div id="homeview"><section class="hero" id="home"><div class="hero-portrait"><img src="assets/image-407411d36db01527.png" alt="Portrait of Pedro Mandelli"></div><div class="hero-copy"><p class="kicker">Welcome to my portfolio</p><h1>Pedro Mandelli<br>Maskalenka</h1><h2>Junior Game Designer /<br>Technical Designer (Unreal)</h2><p>Welcome to my Game Design Portfolio! Here you can explore how I bring my creative ideas to life by designing gameplay mechanics and building prototypes in Unreal Engine.</p><p>Alongside the final results, I want to share my personal insights into each project, the challenges I encountered and the decisions I made throughout development.</p><a class="inline-link" href="#work">Explore my work ↓</a></div></section>
+<div class="sectiontitle" id="work"><h2>My projects</h2></div><p class="project-intro">Below are some of the projects I have worked on, from personal gameplay prototypes to collaborative experiences and university design exercises. Each project explores a different side of my development as a designer.</p><div id="projects"><article class="project rfa-project"><a href="#rfa" aria-label="Read more about Regenerative Fashion Archive"><div class="media rfa-cover"><span class="rfa-badge">ONGOING PROJECT</span><img src="assets/image-6b4ae2e4ef347d55.png" alt="RFA prototype visual for the screen-based version of the immersive archive"></div></a><div><p class="type">Immersive experience · Team project</p><h3><a href="#rfa">RFA — Regenerative Fashion Archive</a></h3><p>RFA began in 2023 and remains ongoing in 2026. I joined during my final academic year in 2026 to help create and refine an Unreal Engine prototype for a future immersive research experience.</p><p class="role">My role: Unreal Engine immersive experience development</p><a class="inline-link" href="#rfa">Read more →</a></div></article><article class="project"><a href="#farm" aria-label="Open Farming Mechanic Prototype"><div class="media farm farm-cover"><img src="assets/image-8ff8b2a6f67dfee1.png" alt="Farming prototype farmhouse and garden — edited preview image"></div></a><div><p class="type">Gameplay systems · Personal project</p><h3><a href="#farm">Farming Mechanic Prototype</a></h3><p>For this personal project, I challenged myself to develop a farming mechanic in Unreal Engine within one month. My focus was on connecting inventory, planting, crop growth and harvesting into a functional gameplay loop. During development, I decided to revisit my inventory system rather than rush to complete every feature I had planned.</p><p class="role"><strong>My role:</strong> Gameplay design and Blueprint implementation</p><a class="inline-link" href="#farm">Read more →</a></div></article><article class="project"><a href="#hyper" aria-label="Open HYPERLIINK"><div class="media hyper farm-cover hyper-cover"><img src="assets/image-86d8beb6e4ef6844.webp" alt="HYPERLIINK / TLSS live event and Unreal Engine visualisation"></div></a><div><p class="type">Immersive experience · Team project</p><h3><a href="#hyper">HYPERLIINK</a></h3><p>HYPERLIINK was a collaborative project involving an immersive experience for a live event. Working with people from different creative disciplines gave me the opportunity to explore prototype programming, asset integration and Niagara visualisation in Unreal Engine, while contributing to a shared creative vision.</p><p class="role"><strong>My role:</strong> Prototype programming and technical integration</p><a class="inline-link" href="#hyper">Read more →</a></div></article><article class="project"><a href="#fluffy" aria-label="Open Paw Map / Captain Fluffy"><div class="media fluffy farm-cover fluffy-cover"><img src="assets/image-70eca6ad6059011f.png" alt="Captain Fluffy pixel-art character"></div></a><div><p class="type">Level design &amp; character concept · University project</p><h3><a href="#fluffy">Paw Map / Captain Fluffy</a></h3><p>Paw Map is a first-year level design project inspired by cats and their instinct to seek higher places. I explored vertical progression through a 2D map and a 3D environment, alongside Captain Fluffy as a complementary character concept.</p><p class="role"><strong>My role:</strong> Level design and character concept</p><a class="inline-link" href="#fluffy">Read more →</a></div></article></div>
+<section class="about" id="about" aria-labelledby="about-title"><h2 id="about-title">About myself</h2><div class="about-body">
+<p class="about-lead">My name is Pedro Jorge Mandelli Maskalenka, and I am a Game Design graduate from the University of East London.</p>
+<div class="about-sections">
+<div class="about-section"><h3>My background</h3><p>Following my ambition to develop my creative and technical skills, I moved from Brazil to London to be closer to the games industry and gain experience as a professional.</p></div>
+<div class="about-section"><h3>What interests me</h3><p>I enjoy transforming ideas into experiences that players can interact with, exploring how mechanics work together and experimenting with different approaches in Unreal Engine.</p></div>
+<div class="about-section"><h3>How I work</h3><p>My personal and university projects have let me explore both game design and technical design, including finding solutions when an idea doesn't work as originally intended.</p></div>
+<div class="about-section"><h3>Looking ahead</h3><p>I want to keep developing my skills in gameplay systems, prototyping and Blueprint scripting while learning from other developers. This portfolio represents my progress, challenges and lessons so far.</p></div>
+</div></div></section>
+<section class="contact" id="contact"><h2>Follow more</h2><div class="contact-icons"><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli (open email app)" title="Open your email app"><img src="assets/image-6687c89a46cb000f.svg" alt="Email" width="34" height="34"></a><a href="https://www.linkedin.com/in/pedro-jorge-mandelli/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn profile"><img src="assets/image-8295112a1e7fcd01.svg" alt="LinkedIn" width="34" height="34"></a><a href="https://github.com/pedrojmandelli" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><img src="assets/image-b120816b8d0d0d60.svg" alt="GitHub" width="34" height="34"></a><a href="https://drive.google.com/file/d/1XhXhHNZ4IrYcYd23_L7ZS3CIIGbRfLRz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="View my CV (PDF)" title="View my CV (PDF)"><img src="assets/image-7533919512f8ff57.svg" alt="CV" width="34" height="34"></a><p class="email-access"><span>Email: </span><a href="mailto:pj.mandelli@gmail.com" aria-label="Email Pedro Mandelli">pj.mandelli@gmail.com</a><span class="email-divider" aria-hidden="true"> · </span><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pj.mandelli%40gmail.com" target="_blank" rel="noopener noreferrer">Compose in Gmail</a></p></div></section></div></main>
+<footer><div class="wrap"><span>Pedro Mandelli · Game design portfolio · 2026</span></div></footer>
+<script>
+(function(){
+ var home=document.getElementById('homeview');
+ var cases=['rfa','farm','hyper','fluffy'];
+ var menu=document.querySelector('.mobile-disclosure');
+ var previousProject=null;
+ // Autoplay is muted by default; keep native controls for manual playback and sound.
+ function route(){
+  var target=location.hash.substring(1)||'home';
+  var project=null;
+  for(var i=0;i<cases.length;i++){if(target===cases[i]||target.indexOf(cases[i]+'-')===0||target.indexOf(cases[i]+'/')===0){project=cases[i];break;}}
+  home.hidden=!!project;
+  for(var j=0;j<cases.length;j++){
+   var el=document.getElementById(cases[j]);
+   var active=cases[j]===project;
+   el.hidden=!active;
+   var videos=el.getElementsByTagName('video');
+   for(var k=0;k<videos.length;k++){
+    var video=videos[k];
+    if(!active){video.autoplay=false;video.pause();}
+    else if(previousProject!==project){video.muted=true;video.loop=true;video.autoplay=true;var playback=video.play();if(playback&&playback.catch){playback.catch(function(){});}}
+   }
+  }
+  previousProject=project;
+  var brand=document.querySelector('.site-header .brand-copy');
+  if(brand){
+   var bold=brand.querySelector('strong');
+   var sub=brand.querySelector('span');
+   var projectNames={rfa:'RFA',hyper:'HYPERLIINK',farm:'Farming Mechanic',fluffy:'Paw Map'};
+   if(bold)bold.textContent=project?projectNames[project]:'Pedro Mandelli';
+   if(sub)sub.textContent=project?'Pedro Mandelli':'Portfolio';
+  }
+  if(menu)menu.removeAttribute('open');
+  if(project){document.title=document.getElementById(project).getElementsByTagName('h1')[0].textContent+' | Pedro Mandelli';}
+  else{document.title='Pedro Mandelli | Game Design Portfolio';}
+  var destination=document.getElementById(target.replace('/','-'));
+  if(!project && target==='home'){
+   window.scrollTo(0,0);
+  }else if(project && target===project){
+   window.scrollTo(0,0);
+  }else if(destination){
+   setTimeout(function(){destination.scrollIntoView();},0);
+  }else{window.scrollTo(0,0);}
+ }
+ document.addEventListener('play',function(e){if(e.target.tagName==='VIDEO'&&e.target.closest('[hidden]')){e.target.pause();}},true);
+ window.addEventListener('hashchange',route);
+ if(menu){menu.addEventListener('click',function(e){var node=e.target;while(node&&node!==menu){if(node.tagName==='A'){menu.removeAttribute('open');if(node.hash===location.hash){route();}break;}node=node.parentNode;}});}
+ route();
+})();
+</script></body></html>
